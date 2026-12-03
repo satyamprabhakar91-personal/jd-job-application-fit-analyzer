@@ -1,35 +1,41 @@
 import { Type, Schema } from "@google/genai";
 
-// 1. TypeScript interface for frontend & API type safety
+export interface CompetencyItem {
+  name: string;
+  type: "Explicit" | "Implicit";
+  status: "Strong Match" | "Partial Match" | "Gap";
+  evidence: string;
+}
+
+export interface MetricAuditItem {
+  weakClaim: string;
+  missingSignal: string;
+  suggestedMetricPrompt: string;
+}
+
+export interface StressTestQuestion {
+  question: string;
+  whatInterviewerTests: string;
+}
+
+export interface StarStoryItem {
+  title: string;
+  targetCompetency: string;
+  situation: string;
+  task: string;
+  action: string;
+  result: string;
+  stressTestQuestions: StressTestQuestion[];
+}
+
 export interface AnalysisResult {
   fitScore: number;
   executiveSummary: string;
-  competencies: {
-    name: string;
-    type: "Explicit" | "Implicit";
-    status: "Strong Match" | "Partial Match" | "Gap";
-    evidence: string;
-  }[];
-  metricAudit: {
-    weakClaim: string;
-    missingSignal: string;
-    suggestedMetricPrompt: string;
-  }[];
-  starStories: {
-    title: string;
-    targetCompetency: string;
-    situation: string;
-    task: string;
-    action: string;
-    result: string;
-    stressTestQuestions: {
-      question: string;
-      whatInterviewerTests: string;
-    }[];
-  }[];
+  competencies: CompetencyItem[];
+  metricAudit: MetricAuditItem[];
+  starStories: StarStoryItem[];
 }
 
-// 2. Gemini SDK Structured Output Schema
 export const analysisResponseSchema: Schema = {
   type: Type.OBJECT,
   properties: {
